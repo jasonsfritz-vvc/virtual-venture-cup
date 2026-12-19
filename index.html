@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Venture Cup — Virtual Business Competitions for High School Students</title>
+<meta name="description" content="Virtual Venture Cup is the annual online business-plan competition for high school students. Meet the 2025 champions, follow the 2026 awards, and sign up for the 2027 season.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235B5BE9'/%3E%3Cstop offset='1' stop-color='%23A855F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M18 20l14 26 14-26' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens & reset ============ */
+:root{
+  --navy:#0B1026; --navy-2:#121740; --card:rgba(255,255,255,.045); --card-solid:#141A3C;
+  --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.18);
+  --ink:#EEF0FA; --ink-2:rgba(233,236,250,.72); --ink-3:rgba(233,236,250,.52);
+  --brand:#6366F1; --brand-2:#8B5CF6; --brand-3:#A855F7;
+  --gold:#F5B93B; --silver:#B7C0D4; --bronze:#E08A4E;
+  --ok:#34D399; --err:#FB7185;
+  --grad:linear-gradient(120deg,#6366F1 0%,#8B5CF6 55%,#A855F7 100%);
+  --r-card:20px; --r-pill:999px;
+  --shadow:0 20px 50px rgba(4,7,26,.55);
+  --font-display:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  font-family:var(--font-body);color:var(--ink);background:var(--navy);
+  font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.18;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(139,92,246,.45)}
+.container{width:min(1120px,92%);margin-inline:auto}
+section{scroll-margin-top:92px}
+.skip-link{position:absolute;left:-999px;top:0;background:#fff;color:#0B1026;padding:.6rem 1rem;border-radius:0 0 12px 0;z-index:200;font-weight:600}
+.skip-link:focus{left:0}
+
+/* ============ Ambient background ============ */
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+.glow-a{width:560px;height:560px;background:#4338CA;top:-220px;left:-180px}
+.glow-b{width:480px;height:480px;background:#7C3AED;top:-140px;right:-160px;opacity:.38}
+.glow-c{width:420px;height:420px;background:#DB2777;bottom:-260px;left:30%;opacity:.16}
+
+/* ============ Header / nav ============ */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(11,16,38,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-bar{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:1.05rem;white-space:nowrap}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;flex:none}
+.brand-mark svg{width:20px;height:20px}
+.brand small{display:block;font-family:var(--font-body);font-weight:500;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);line-height:1.1}
+.nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--ink-2);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-cta{display:inline-flex}
+.menu-btn{display:none;background:none;border:1px solid var(--line-strong);border-radius:10px;padding:.5rem .65rem;color:#fff}
+.menu-btn svg{width:22px;height:22px;max-width:none;flex:none}
+
+/* ============ Buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:var(--r-pill);padding:.8rem 1.5rem;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 28px rgba(99,102,241,.42)}
+.btn-primary:hover{box-shadow:0 14px 34px rgba(139,92,246,.55);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)}
+.btn-sm{padding:.55rem 1.1rem;font-size:.86rem}
+
+/* ============ Hero ============ */
+.hero{position:relative;overflow:clip;padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3.5rem,7vw,5.5rem);background:
+  radial-gradient(1000px 500px at 15% -10%,rgba(67,56,202,.35),transparent 60%),
+  radial-gradient(900px 480px at 90% 0%,rgba(124,58,237,.30),transparent 55%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+.ribbon{display:block;width:fit-content;max-width:100%;font-size:.8rem;font-weight:600;line-height:1.55;letter-spacing:.02em;color:#DCD7FF;background:rgba(99,102,241,.14);border:1px solid rgba(139,92,246,.4);border-radius:var(--r-pill);padding:.5rem 1.05rem}
+.ribbon .spark{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px rgba(168,85,247,.9);margin-right:.55rem;vertical-align:baseline}
+.ribbon strong{white-space:nowrap}
+.hero h1{font-size:clamp(2.35rem,5.3vw,3.9rem);font-weight:800;margin:1.1rem 0 1.15rem}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(1rem,1.4vw,1.13rem);color:var(--ink-2);max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.9rem}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:clamp(2.2rem,4vw,3.2rem);max-width:36rem}
+.stat{border-top:1px solid var(--line-strong);padding-top:.85rem}
+.stat b{display:block;font-family:var(--font-display);font-size:clamp(1.25rem,2vw,1.6rem);font-weight:800}
+.stat span{font-size:.78rem;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+
+/* champions teaser card */
+.hero-visual{position:relative}
+.champions-card{position:relative;z-index:1;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line-strong);border-radius:var(--r-card);padding:1.5rem 1.5rem 1.3rem;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.cc-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:1.15rem}
+.cc-kicker{font-family:var(--font-display);font-weight:700;font-size:1rem}
+.cc-live{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:600;color:var(--ok);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);border-radius:var(--r-pill);padding:.3rem .7rem;white-space:nowrap}
+.cc-live .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.podium{list-style:none;display:grid;gap:.7rem}
+.podium li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.85rem;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:.75rem .9rem}
+.rank{font-family:var(--font-display);font-weight:800;font-size:.8rem;border-radius:10px;padding:.42rem .6rem;min-width:3.1rem;text-align:center}
+.r1{background:rgba(245,185,59,.16);color:var(--gold);border:1px solid rgba(245,185,59,.45)}
+.r2{background:rgba(183,192,212,.13);color:var(--silver);border:1px solid rgba(183,192,212,.4)}
+.r3{background:rgba(224,138,78,.14);color:var(--bronze);border:1px solid rgba(224,138,78,.42)}
+.podium strong{display:block;font-size:.95rem;font-family:var(--font-display)}
+.podium .school{font-size:.76rem;color:var(--ink-3)}
+.podium .prize{font-weight:700;font-size:.88rem;color:#fff;white-space:nowrap}
+.cc-link{display:inline-block;margin-top:1.15rem;font-size:.88rem;font-weight:600;text-decoration:none;color:#C7BCFF}
+.cc-link:hover{text-decoration:underline}
+.float-chip{position:absolute;z-index:2;font-size:.78rem;font-weight:600;background:rgba(20,26,60,.92);border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:.5rem .85rem;box-shadow:var(--shadow);white-space:nowrap}
+.fc-1{top:-1.1rem;right:4%;color:#DCD7FF}
+.fc-2{bottom:-1rem;left:2%;color:#BFF3E1}
+
+/* ============ Section scaffolding ============ */
+.section{padding:clamp(3.6rem,7vw,5.8rem) 0;position:relative}
+.section-alt{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0))}
+.sec-head{max-width:46rem;margin-bottom:clamp(2rem,4vw,3rem)}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B9AFFF}
+.kicker::before{content:"";width:22px;height:2px;background:var(--grad);border-radius:2px}
+.sec-head h2{font-size:clamp(1.75rem,3.4vw,2.55rem);font-weight:800;margin:.7rem 0 .8rem}
+.sec-head p{color:var(--ink-2);font-size:1.02rem}
+
+/* ============ Feature tiles / how it works ============ */
+.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1rem}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:1.5rem;transition:transform .2s,border-color .2s,background .2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--line-strong);background:rgba(255,255,255,.07)}
+.tile .ico{width:46px;height:46px;border-radius:13px;background:rgba(99,102,241,.16);border:1px solid rgba(139,92,246,.4);display:grid;place-items:center;margin-bottom:1rem;font-size:1.25rem}
+.tile h3{font-size:1.06rem;margin-bottom:.45rem}
+.tile p{font-size:.92rem;color:var(--ink-2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step;margin-top:1rem}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:1.5rem 1.4rem 1.4rem}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--font-display);font-weight:800;font-size:.95rem;color:#fff;background:var(--grad);border-radius:10px;display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;margin-bottom:1rem}
+.step h3{font-size:1.02rem;margin-bottom:.4rem}
+.step p{font-size:.88rem;color:var(--ink-2)}
+.step .when{display:inline-block;margin-top:.8rem;font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#B9AFFF;background:rgba(99,102,241,.13);border-radius:8px;padding:.28rem .6rem}
+.judge-band{margin-top:clamp(2rem,4vw,3rem);background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:1.6rem clamp(1.2rem,3vw,2rem)}
+.judge-band h3{font-size:1.05rem;margin-bottom:.4rem}
+.judge-band>p{font-size:.92rem;color:var(--ink-2);margin-bottom:1.2rem;max-width:44rem}
+.chips{display:flex;flex-wrap:wrap;gap:.7rem}
+.chip{display:inline-flex;align-items:baseline;gap:.45rem;background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:.5rem 1rem;font-size:.86rem;font-weight:600}
+.chip small{color:var(--ink-3);font-weight:600}
+
+/* ============ Winners ============ */
+.winners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:1rem}
+.winner{position:relative;display:flex;flex-direction:column;background:linear-gradient(170deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--r-card);padding:1.7rem 1.5rem 1.5rem;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.winner:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+.winner::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;border-radius:var(--r-card) var(--r-card) 0 0}
+.w-first::before{background:linear-gradient(90deg,#F5B93B,#FFE29A)}
+.w-second::before{background:linear-gradient(90deg,#B7C0D4,#E6ECF7)}
+.w-third::before{background:linear-gradient(90deg,#E08A4E,#F7C08A)}
+.winner .rank{position:absolute;top:1.35rem;right:1.3rem}
+.medal{font-size:2rem;margin-bottom:.9rem}
+.winner h3{font-size:1.28rem;margin-bottom:.15rem}
+.team-line{font-size:.82rem;color:var(--ink-3);margin-bottom:.9rem}
+.pitch-line{font-size:.9rem;font-weight:600;color:#C9C2FF;margin-bottom:.75rem}
+.winner .desc{font-size:.9rem;color:var(--ink-2);flex:1}
+.prize-line{margin:1rem 0;display:flex;gap:.5rem;align-items:flex-start;font-size:.84rem;color:var(--ink-2)}
+.prize-line b{color:var(--gold);font-weight:700;white-space:nowrap}
+.winner .btn{align-self:flex-start}
+.honorable{margin-top:clamp(1.6rem,3vw,2.2rem);background:var(--card);border:1px dashed var(--line-strong);border-radius:var(--r-card);padding:1.2rem 1.5rem}
+.honorable h3{font-size:.98rem;margin-bottom:.5rem}
+.honorable ul{list-style:none;display:grid;gap:.35rem}
+.honorable li{font-size:.88rem;color:var(--ink-2)}
+.honorable li b{color:var(--ink)}
+
+/* ============ 2026 countdown band ============ */
+.season{position:relative;overflow:clip;background:
+  radial-gradient(760px 420px at 12% 20%,rgba(67,56,202,.4),transparent 60%),
+  radial-gradient(700px 420px at 92% 90%,rgba(168,85,247,.28),transparent 55%),
+  linear-gradient(160deg,#121740,#0B1026 70%)}
+.season .glow-c{bottom:-240px}
+.count-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center;position:relative;z-index:1}
+.count-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin:1.8rem 0 1.4rem;max-width:26rem}
+.cbox{background:rgba(255,255,255,.06);border:1px solid var(--line-strong);border-radius:16px;padding:1rem .4rem .85rem;text-align:center}
+.cbox b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,3vw,2.15rem);font-variant-numeric:tabular-nums}
+.cbox span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.count-note{font-size:.86rem;color:var(--ink-3)}
+.notify{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line-strong);border-radius:var(--r-card);padding:clamp(1.4rem,3vw,2rem);box-shadow:var(--shadow)}
+.notify h3{font-size:1.18rem;margin-bottom:.45rem}
+.notify p{font-size:.92rem;color:var(--ink-2);margin-bottom:1.1rem}
+.notify-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.field-sm{flex:1;min-width:200px}
+.coming-list{list-style:none;margin-top:1.4rem;display:grid;gap:.5rem}
+.coming-list li{font-size:.88rem;color:var(--ink-2);display:flex;gap:.6rem;align-items:flex-start}
+.coming-list .tick{color:var(--ok);font-weight:700;flex:none}
+
+/* ============ Signup form ============ */
+.signup-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,4vw,3.2rem);align-items:start;margin-top:.6rem}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:clamp(1.5rem,3vw,2.2rem);box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.85rem;font-weight:600;color:var(--ink-2)}
+.field label .req{color:var(--brand-3)}
+.field input,.field select,.field textarea{background:rgba(255,255,255,.055);border:1px solid var(--line-strong);border-radius:12px;padding:.72rem .9rem;font-size:.94rem;width:100%;transition:border-color .2s,background .2s}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand-2);background:rgba(255,255,255,.085)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23EEF0FA' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.4rem}
+.field select option{background:#141A3C;color:var(--ink)}
+.field .hint{font-size:.76rem;color:var(--ink-3)}
+.err-msg{font-size:.78rem;color:var(--err);display:none}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err)}
+.field.invalid .err-msg{display:block}
+.consent{display:flex;gap:.7rem;align-items:flex-start}
+.consent input{width:18px;height:18px;margin-top:.2rem;accent-color:var(--brand-2);flex:none}
+.consent label{font-size:.82rem;font-weight:400;color:var(--ink-2);line-height:1.5}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.4rem}
+.form-foot .fine{font-size:.78rem;color:var(--ink-3)}
+.success{display:none;text-align:center;padding:clamp(1.5rem,3vw,2.5rem) .5rem}
+.success .big-check{width:64px;height:64px;border-radius:50%;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.5);display:grid;place-items:center;margin:0 auto 1.2rem;color:var(--ok);font-size:1.7rem}
+.success h3{font-size:1.35rem;margin-bottom:.7rem}
+.success p{color:var(--ink-2);font-size:.95rem;max-width:30rem;margin:0 auto}
+.success .summary{margin:1.3rem auto 0;text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;max-width:26rem;display:grid;gap:.4rem;font-size:.88rem;color:var(--ink-2)}
+.success .summary b{color:var(--ink)}
+.success .btn{margin-top:1.5rem}
+.perk-card{background:linear-gradient(165deg,rgba(99,102,241,.14),rgba(168,85,247,.07));border:1px solid rgba(139,92,246,.4);border-radius:var(--r-card);padding:clamp(1.5rem,3vw,2rem)}
+.perk-card h3{font-size:1.12rem;margin-bottom:1rem}
+.perk-card ul{list-style:none;display:grid;gap:.75rem;margin-bottom:1.6rem}
+.perk-card li{display:flex;gap:.65rem;font-size:.9rem;color:var(--ink-2);align-items:flex-start}
+.perk-card .tick{color:var(--ok);font-weight:700;flex:none}
+.keydates{border-top:1px solid var(--line);padding-top:1.3rem}
+.keydates h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.8rem}
+.keydates dl{display:grid;gap:.55rem;font-size:.87rem}
+.keydates div{display:flex;justify-content:space-between;gap:1rem}
+.keydates dt{color:var(--ink-3)}
+.keydates dd{font-weight:600;text-align:right}
+
+/* ============ FAQ ============ */
+.faq-wrap{max-width:52rem}
+.faq-wrap details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:.85rem;overflow:hidden;transition:border-color .2s}
+.faq-wrap details[open]{border-color:var(--line-strong);background:rgba(255,255,255,.065)}
+.faq-wrap summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 1.3rem;font-weight:600;font-size:.98rem;font-family:var(--font-display)}
+.faq-wrap summary::-webkit-details-marker{display:none}
+.faq-wrap summary::after{content:"+";font-size:1.3rem;color:#B9AFFF;font-weight:600;transition:transform .2s;flex:none}
+.faq-wrap details[open] summary::after{transform:rotate(45deg)}
+.faq-wrap .faq-body{padding:0 1.3rem 1.15rem;font-size:.92rem;color:var(--ink-2)}
+
+/* ============ Footer ============ */
+.site-footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);padding:clamp(2.6rem,5vw,3.8rem) 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(1.8rem,4vw,3.5rem)}
+.foot-brand p{font-size:.9rem;color:var(--ink-2);max-width:26rem;margin-top:.9rem}
+.foot-col h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.9rem}
+.foot-col ul{list-style:none;display:grid;gap:.55rem}
+.foot-col a{text-decoration:none;font-size:.92rem;color:var(--ink-2);transition:color .2s}
+.foot-col a:hover{color:#fff}
+.foot-bottom{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;font-size:.8rem;color:var(--ink-3)}
+
+/* ============ Modal ============ */
+.modal-overlay{position:fixed;inset:0;background:rgba(4,7,26,.72);backdrop-filter:blur(6px);z-index:150;display:none;align-items:flex-start;justify-content:center;padding:4vh 4vw;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:linear-gradient(170deg,#181F4D,#121740 70%);border:1px solid var(--line-strong);border-radius:22px;max-width:720px;width:100%;padding:clamp(1.6rem,3.5vw,2.4rem);box-shadow:var(--shadow);position:relative;margin-bottom:4vh}
+.modal-close{position:absolute;top:1.1rem;right:1.1rem;background:rgba(255,255,255,.07);border:1px solid var(--line-strong);border-radius:10px;width:38px;height:38px;color:#fff;font-size:1.15rem;display:grid;place-items:center}
+.modal-close:hover{background:rgba(255,255,255,.14)}
+.modal .rank{display:inline-block;margin-bottom:.9rem}
+.modal h3{font-size:clamp(1.4rem,3vw,1.85rem);margin-bottom:.2rem}
+.modal .m-team{font-size:.88rem;color:var(--ink-3);margin-bottom:1.3rem}
+.plan-block{border-top:1px solid var(--line);padding-top:1.1rem;margin-top:1.1rem}
+.plan-block h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#B9AFFF;margin-bottom:.5rem}
+.plan-block p{font-size:.92rem;color:var(--ink-2)}
+.modal .prize-line{border-top:1px solid var(--line);padding-top:1.1rem;margin-top:1.2rem}
+
+/* ============ Reveal animation ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
+
+/* ============ Responsive ============ */
+@media (max-width:1020px){
+  .winners-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+  .tile-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:480px}
+  .count-grid{grid-template-columns:1fr}
+  .signup-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:rgba(13,18,44,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:.6rem 4% 1rem;display:none}
+  .nav-links.open{display:flex}
+  .nav-links li{border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-links li:last-child{border-bottom:none;padding-top:.7rem}
+  .nav-links a{display:block;padding:.85rem .2rem;font-size:1rem}
+  .menu-btn{display:inline-flex}
+}
+@media (max-width:640px){
+  .form-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr;gap:1.1rem}
+  .steps{grid-template-columns:1fr}
+  .tile-grid{grid-template-columns:1fr}
+  .count-boxes{grid-template-columns:repeat(2,1fr)}
+  .podium li{grid-template-columns:auto 1fr;grid-template-rows:auto auto}
+  .podium .prize{grid-column:2;text-align:left;padding-left:.2rem}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container nav-bar">
+    <a class="brand" href="#top" aria-label="Virtual Venture Cup — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 20l14 26 14-26" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>Virtual Venture Cup<small>High-school business competitions</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#winners">2025 Winners</a></li>
+        <li><a href="#season2026">2026 Season</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn btn-primary btn-sm nav-cta" href="#signup">Sign up for 2027</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="ribbon reveal"><span class="spark" aria-hidden="true"></span> New name, same stage — the Online Startup Challenge is now <strong>&nbsp;Virtual Venture Cup</strong></span>
+      <h1 class="reveal reveal-d1">The virtual stage where <span class="grad-text">high-school founders</span> launch.</h1>
+      <p class="hero-sub reveal reveal-d2">Virtual Venture Cup is the rebranded home of our annual, fully-online business-plan competition. Build a real venture with your classmates, pitch to real judges from anywhere in the world — and meet the champions who did it best in 2025.</p>
+      <div class="hero-actions reveal reveal-d2">
+        <a class="btn btn-primary" href="#winners">Meet the 2025 winners</a>
+        <a class="btn btn-ghost" href="#signup">Sign up for 2027 →</a>
+      </div>
+      <div class="hero-stats reveal reveal-d3" aria-label="2025 season in numbers">
+        <div class="stat"><b>187</b><span>Teams entered</span></div>
+        <div class="stat"><b>46</b><span>Schools</span></div>
+        <div class="stat"><b>70 hrs</b><span>Mentorship pool</span></div>
+        <div class="stat"><b>100%</b><span>Online &amp; free</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-d2">
+      <div class="float-chip fc-1">🏁 Finals streamed live — December 2025</div>
+      <div class="champions-card">
+        <div class="cc-head">
+          <span class="cc-kicker">2025 Champions</span>
+          <span class="cc-live"><span class="dot" aria-hidden="true"></span> Season complete</span>
+        </div>
+        <ol class="podium">
+          <li><span class="rank r1">1st</span><span><strong>PackReturn</strong><span class="school">NJ Home Schooled</span></span><span class="prize">40 hrs</span></li>
+          <li><span class="rank r2">2nd</span><span><strong>CampusCred</strong><span class="school">Northgate High School</span></span><span class="prize">20 hrs</span></li>
+          <li><span class="rank r3">3rd</span><span><strong>Harvest Loop</strong><span class="school">Riverside Prep</span></span><span class="prize">10 hrs</span></li>
+        </ol>
+        <a class="cc-link" href="#winners">Read their full business plans ↓</a>
+      </div>
+      <div class="float-chip fc-2">✅ 12 finalist teams · live Q&amp;A judging</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">The competition</span>
+      <h2>One school year. One real venture. Zero travel.</h2>
+      <p>Every edition of the Cup runs entirely online — from registration to the streamed grand finals — so any high-school team can compete, wherever they are. Here is the shape of a season:</p>
+    </div>
+
+    <div class="tile-grid">
+      <div class="tile reveal">
+        <div class="ico" aria-hidden="true">🌐</div>
+        <h3>Built to be virtual</h3>
+        <p>Workshops, mentor office hours, plan submissions and live pitches all happen on video — no flights, no venue fees, no geographic barrier to entry.</p>
+      </div>
+      <div class="tile reveal reveal-d1">
+        <div class="ico" aria-hidden="true">🧑‍⚖️</div>
+        <h3>Real judges, real feedback</h3>
+        <p>Founders, investors and industry operators score every plan on a published rubric — and every finalist team receives written feedback on its deck.</p>
+      </div>
+      <div class="tile reveal reveal-d2">
+        <div class="ico" aria-hidden="true">🚀</div>
+        <h3>Prizes that launch ventures</h3>
+        <p>Winners take home dedicated hours of one-on-one mentorship with founders and industry operators, incubator residencies — plus a permanent place on this page as a Cup champion.</p>
+      </div>
+    </div>
+
+    <div class="steps" style="margin-top:clamp(2rem,4vw,3rem)">
+      <div class="step reveal"><h3>Register your team</h3><p>Solo founders or teams of up to 4 students in grades 9–12. Free to enter, one venture per team.</p><span class="when">Jan – Mar</span></div>
+      <div class="step reveal reveal-d1"><h3>Learn &amp; build</h3><p>Weekly virtual workshops, mentor office hours and a plan template take you from idea to a validated business model.</p><span class="when">Apr – Aug</span></div>
+      <div class="step reveal reveal-d2"><h3>Submit your plan</h3><p>Turn in a 10-slide plan deck plus a 2-minute video pitch. Judges score all entries and shortlist the top 12.</p><span class="when">September</span></div>
+      <div class="step reveal reveal-d3"><h3>Live virtual finals</h3><p>Finalists pitch to the judging panel and answer live Q&amp;A. Champions are crowned and featured on this site.</p><span class="when">December</span></div>
+    </div>
+
+    <div class="judge-band reveal">
+      <h3>How plans are judged</h3>
+      <p>Every submission is scored out of 100 by three independent judges. The rubric is published before the season starts, so teams know exactly what wins.</p>
+      <div class="chips">
+        <span class="chip">Innovation <small>30%</small></span>
+        <span class="chip">Market &amp; viability <small>25%</small></span>
+        <span class="chip">Evidence of traction <small>20%</small></span>
+        <span class="chip">Clarity of the pitch <small>15%</small></span>
+        <span class="chip">Teamwork &amp; resilience <small>10%</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2025 WINNERS ================= -->
+<section class="section" id="winners">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">2025 edition</span>
+      <h2>Meet the 2025 champions</h2>
+      <p>From 187 entered teams, three business plans rose to the top of the judges' scorecards after the live December finals. Each team below turned a classroom idea into a plan with real customers, real numbers and a credible path forward.</p>
+    </div>
+
+    <div class="winners-grid">
+      <!-- 1st place -->
+      <article class="winner w-first reveal">
+        <span class="rank r1">1st place</span>
+        <div class="medal" aria-hidden="true">🏆</div>
+        <h3>PackReturn</h3>
+        <p class="team-line">Aiden Lucchetta (16) - NJ Home Schooled</p>
+        <p class="pitch-line">A deposit-based network of QR-tagged reusable mailers that turns e-commerce packaging from trash into circulating infrastructure.</p>
+        <p class="desc">The team attacked the cost and waste of single-use shipping packaging. Sellers buy durable QR-coded mailers; customers return them to drop hubs hosted by schools and cafés and get their deposit back instantly. In a 12-week pilot with three regional online sellers, 1,240 mailers circulated at a 78% return rate — cutting packaging cost per shipment from about $2.50 to $0.40. Judges called it "the most complete plan in the field: real unit economics, real users, and a cost curve that works."</p>
+        <p class="prize-line"><b>40 hrs</b><span>of founder mentorship + summer incubator residency</span></p>
+        <button class="btn btn-ghost btn-sm" data-plan="packreturn">Read the full plan</button>
+      </article>
+
+      <!-- 2nd place -->
+      <article class="winner w-second reveal reveal-d1">
+        <span class="rank r2">2nd place</span>
+        <div class="medal" aria-hidden="true">🥈</div>
+        <h3>CampusCred</h3>
+        <p class="team-line">Priya Sharma (16) · Northgate High School</p>
+        <p class="pitch-line">A micro-credential marketplace where local employers post real mini-projects and students earn verified, portfolio-ready skill badges.</p>
+        <p class="desc">Priya's plan connects two sides that never meet: small businesses that need affordable help and students who need proof of skill beyond grades. Employers post scoped mini-projects — designing a shop's seasonal flyer, building a booking page — and completed work is rubric-verified and signed off by the employer as a digital badge. The pilot ran with 9 local employers, issued 63 verified badges, and four students were hired part-time off the back of them. Judges praised its "sharpest two-sided market logic of the year."</p>
+        <p class="prize-line"><b>20 hrs</b><span>of one-on-one mentorship + industry mentor matching</span></p>
+        <button class="btn btn-ghost btn-sm" data-plan="campuscred">Read the full plan</button>
+      </article>
+
+      <!-- 3rd place -->
+      <article class="winner w-third reveal reveal-d2">
+        <span class="rank r3">3rd place</span>
+        <div class="medal" aria-hidden="true">🥉</div>
+        <h3>Harvest Loop</h3>
+        <p class="team-line">Mateo Alvarez (17) &amp; Sofia Chen (15) · Riverside Prep</p>
+        <p class="pitch-line">A food-rescue service that moves surplus from school cafeterias to local shelters on a student-volunteer courier schedule.</p>
+        <p class="desc">Mateo and Sofia noticed good food thrown out daily at their own school. Their plan pairs a simple inventory app with a fixed volunteer courier timetable, so cafeteria surplus is logged before lunch ends and collected the same afternoon. Over one semester the pilot rescued roughly 1.8 tons of food across 6 schools, with costs covered by a municipal grant and a sponsor logo on collection crates. Judges highlighted it as "the most compelling social-impact story of the finals — and the only plan that measured its outcome in tons."</p>
+        <p class="prize-line"><b>10 hrs</b><span>of mentorship + community impact grant</span></p>
+        <button class="btn btn-ghost btn-sm" data-plan="harvestloop">Read the full plan</button>
+      </article>
+    </div>
+
+    <div class="honorable reveal">
+      <h3>Also recognized at the 2025 finals</h3>
+      <ul>
+        <li>🎤 <span><b>Best Live Pitch</b> — "LumenLingo," Eastview High School: a subtitling app for deaf and hard-of-hearing classmates.</span></li>
+        <li>🗳️ <span><b>People's Choice</b> — "PedalPost," Brookline Secondary: a student-run bike-courier co-op for local shops.</span></li>
+        <li>🌱 <span><b>Best Social Enterprise Finalist</b> — "QuickClinic Scheduler," Delmar Academy: queue software for free community clinics.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2026 SEASON / COMING SOON ================= -->
+<section class="section season" id="season2026">
+  <div class="glow glow-c" aria-hidden="true"></div>
+  <div class="container count-grid">
+    <div class="reveal">
+      <span class="kicker">2026 season</span>
+      <h2 style="font-size:clamp(1.75rem,3.4vw,2.55rem);font-weight:800;margin:.7rem 0 .8rem">The 2026 winners will be announced soon</h2>
+      <p style="color:var(--ink-2);max-width:32rem">The 2026 grand finals wrapped this December, and our judging panel is scoring the last round right now. The three 2026 champions — and their full business plans — will be revealed right here on this page.</p>
+      <div class="count-boxes" role="timer" aria-label="Countdown to the 2026 winners announcement">
+        <div class="cbox"><b id="cd-days">–</b><span>Days</span></div>
+        <div class="cbox"><b id="cd-hours">–</b><span>Hours</span></div>
+        <div class="cbox"><b id="cd-mins">–</b><span>Minutes</span></div>
+        <div class="cbox"><b id="cd-secs">–</b><span>Seconds</span></div>
+      </div>
+      <p class="count-note">Announcement live on this page — January 15, 2027, 5:00 PM UTC.</p>
+    </div>
+    <div class="notify reveal reveal-d1">
+      <h3>Be first to see them 🎉</h3>
+      <p>Join the announcement list and we'll email you the moment the 2026 podium goes live — plus early access to 2027 registration reminders.</p>
+      <form class="notify-row" id="notifyForm" novalidate>
+        <div class="field field-sm">
+          <label class="hint" for="notifyEmail" style="position:absolute;left:-999px">Email address</label>
+          <input type="email" id="notifyEmail" name="email" placeholder="you@school.edu" autocomplete="email">
+          <span class="err-msg" id="notifyErr">Please enter a valid email address.</span>
+        </div>
+        <button class="btn btn-primary" type="submit">Notify me</button>
+      </form>
+      <ul class="coming-list">
+        <li><span class="tick" aria-hidden="true">✓</span><span>Winner interviews and behind-the-scenes pitch breakdowns</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span>The full 2026 plan library — every finalist deck, published</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span>2026 highlight reel and judges' report on the year's trends</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNUP 2027 ================= -->
+<section class="section" id="signup">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">2027 season</span>
+      <h2>Sign up for Virtual Venture Cup 2027</h2>
+      <p>Registration is open. Enter solo or as a team of up to four, in grades 9–12 (or equivalent, ages 13–19) anywhere in the world. Entry is completely free — early registration closes March 31, 2027.</p>
+    </div>
+    <div class="signup-grid">
+      <div class="form-card reveal">
+        <form id="signupForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="fName" name="name" autocomplete="name" placeholder="Jordan Lee">
+              <span class="err-msg">Please enter your full name.</span>
+            </div>
+            <div class="field">
+              <label for="fEmail">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@school.edu">
+              <span class="err-msg">Please enter a valid email address.</span>
+            </div>
+            <div class="field">
+              <label for="fGrade">Grade level <span class="req" aria-hidden="true">*</span></label>
+              <select id="fGrade" name="grade">
+                <option value="">Select your grade…</option>
+                <option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+                <option>Equivalent / other</option>
+              </select>
+              <span class="err-msg">Please select your grade level.</span>
+            </div>
+            <div class="field">
+              <label for="fSchool">School <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="fSchool" name="school" autocomplete="organization" placeholder="Northgate High School">
+              <span class="err-msg">Please enter your school name.</span>
+            </div>
+            <div class="field">
+              <label for="fTrack">Competition track <span class="req" aria-hidden="true">*</span></label>
+              <select id="fTrack" name="track">
+                <option value="">Choose a track…</option>
+                <option>Business Plan Classic — full venture plan</option>
+                <option>Startup Pitch — idea-stage concept</option>
+                <option>Social Impact — mission-driven venture</option>
+              </select>
+              <span class="err-msg">Please choose a competition track.</span>
+            </div>
+            <div class="field">
+              <label for="fTeam">Team setup <span class="req" aria-hidden="true">*</span></label>
+              <select id="fTeam" name="team">
+                <option value="">Solo or team size…</option>
+                <option>Solo founder</option><option>Team of 2</option><option>Team of 3</option><option>Team of 4</option>
+              </select>
+              <span class="err-msg">Please select your team setup.</span>
+            </div>
+            <div class="field full">
+              <label for="fTeammates">Teammates <span style="color:var(--ink-3);font-weight:400">(if any)</span></label>
+              <textarea id="fTeammates" name="teammates" placeholder="Names and emails of your teammates, one per line" style="min-height:70px"></textarea>
+            </div>
+            <div class="field full">
+              <label for="fIdea">Your idea so far <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="fIdea" name="idea" placeholder="In 2–3 sentences: what problem are you solving, and for whom? Rough ideas are welcome — that's what the workshops are for."></textarea>
+              <span class="hint">Don't polish it — a rough idea now is perfectly normal.</span>
+              <span class="err-msg">Please give us at least a sentence or two about your idea (20+ characters).</span>
+            </div>
+            <div class="field full consent">
+              <input type="checkbox" id="fConsent" name="consent">
+              <label for="fConsent">I'm 13 or older (or have a parent/guardian's consent), and I agree to the competition rules and code of conduct. <span class="req" aria-hidden="true">*</span></label>
+            </div>
+            <span class="err-msg" id="consentErr" style="grid-column:1/-1;margin-top:-.5rem">Please confirm the consent checkbox to continue.</span>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">Reserve my 2027 spot →</button>
+            <span class="fine">Free to enter. No payment is ever required.</span>
+          </div>
+        </form>
+        <div class="success" id="signupSuccess" tabindex="-1">
+          <div class="big-check" aria-hidden="true">✓</div>
+          <h3 id="successTitle">You're on the 2027 roster!</h3>
+          <p id="successBody">Thanks for signing up — your entry details are saved. Keep an eye on your inbox for the confirmation email and your season welcome pack.</p>
+          <div class="summary" id="successSummary"></div>
+          <button class="btn btn-ghost btn-sm" id="signupAgain" type="button">Submit another entry</button>
+        </div>
+      </div>
+
+      <aside class="perk-card reveal reveal-d1">
+        <h3>What every registrant gets</h3>
+        <ul>
+          <li><span class="tick" aria-hidden="true">✓</span><span>The official plan template and judging rubric on day one</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>Weekly live workshops: validation, pricing, financials, storytelling</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>Mentor office hours with founders and industry operators</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>Written judge feedback on your submission — even if you don't finalist</span></li>
+          <li><span class="tick" aria-hidden="true">✓</span><span>A certificate of participation for your college portfolio</span></li>
+        </ul>
+        <div class="keydates">
+          <h4>Key dates — 2027 season</h4>
+          <dl>
+            <div><dt>Early registration closes</dt><dd>Mar 31, 2027</dd></div>
+            <div><dt>Workshops &amp; mentoring</dt><dd>Apr – Aug 2027</dd></div>
+            <div><dt>Plan submissions due</dt><dd>Sep 30, 2027</dd></div>
+            <div><dt>Live virtual finals</dt><dd>Dec 4, 2027</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Questions</span>
+      <h2>Frequently asked</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="reveal" open>
+        <summary>Who can enter the competition?</summary>
+        <div class="faq-body">Any high-school student in grades 9–12 (or the equivalent, ages 13–19) can compete — from any country, since everything happens online. You can enter as a solo founder or in a team of up to four students, and each student may appear on only one entry per season.</div>
+      </details>
+      <details class="reveal">
+        <summary>How much does it cost?</summary>
+        <div class="faq-body">Nothing. Entry, workshops, mentor office hours and judge feedback are all free. The mentorship prize program is funded by our sponsors, so no participant ever pays to compete.</div>
+      </details>
+      <details class="reveal">
+        <summary>What do we actually submit?</summary>
+        <div class="faq-body">Three things: a 10-slide business-plan deck, a 2-minute recorded video pitch, and your answers to a short validation questionnaire. Finalist teams then pitch live on video and take judges' questions. Templates and examples are provided to every registered team.</div>
+      </details>
+      <details class="reveal">
+        <summary>How do the live virtual finals work?</summary>
+        <div class="faq-body">The top 12 teams by judges' score are invited to the grand finals, streamed live. Each team gets a 5-minute pitch followed by Q&amp;A with the panel. Regional semifinal rounds run earlier the same week so teams in every time zone get a fair slot.</div>
+      </details>
+      <details class="reveal">
+        <summary>When will the 2026 winners be announced?</summary>
+        <div class="faq-body">The 2026 champions go live on this page on January 15, 2027. Join the notification list above and we'll email you the moment they're published — or check back here after the countdown hits zero.</div>
+      </details>
+      <details class="reveal">
+        <summary>What do the winners receive?</summary>
+        <div class="faq-body">Mentorship hours with founders and industry operators (40 / 20 / 10 hours in the 2025 edition), incubator residencies for the top teams — plus a permanent champion profile with their full business plan published on this site.</div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Virtual Venture Cup — back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 20l14 26 14-26" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Virtual Venture Cup<small>High-school business competitions</small></span>
+        </a>
+        <p>The annual, fully-virtual business-plan competition for high-school founders — formerly known as the Online Startup Challenge. Same stage, bigger name, sharper mission: help students build ventures, not just slides.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#winners">2025 winners</a></li>
+          <li><a href="#season2026">2026 season</a></li>
+          <li><a href="#signup">Sign up for 2027</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@virtualventurecup.org">hello@virtualventurecup.org</a></li>
+          <li><a href="mailto:partners@virtualventurecup.org">Partner &amp; sponsor inquiries</a></li>
+          <li><a href="mailto:press@virtualventurecup.org">Press &amp; media</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Virtual Venture Cup. All rights reserved.</span>
+      <span>Static site · no cookies, no trackers.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WINNER PLAN MODAL ================= -->
+<div class="modal-overlay" id="planModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close business plan">✕</button>
+    <span class="rank" id="modalRank">1st place</span>
+    <h3 id="modalTitle">Venture</h3>
+    <p class="m-team" id="modalTeam"></p>
+    <div id="modalBody"></div>
+    <p class="prize-line" id="modalPrize"><b>Prize</b><span></span></p>
+  </div>
+</div>
+
+<script>
+/* ---------- Data: full 2025 business plans ---------- */
+const PLANS = {
+  packreturn: {
+    rank: "1st place", rankClass: "r1", venture: "PackReturn",
+    team: "Aiden Lucchetta (16) - NJ Home Schooled",
+    blocks: [
+      ["The problem", "Small e-commerce sellers spend $2.00–$2.50 per shipment on corrugated boxes and poly mailers that are used once and thrown away — roughly 30% of their packaging overhead — while shoppers increasingly ask for sustainable options they can't actually act on."],
+      ["The solution", "PackReturn issues durable, QR-coded poly mailers on a deposit model. A customer pays a $1 deposit at checkout, then returns the mailer to any partner drop hub — school front desks, cafés, library lockers — by scanning the QR code, and the deposit refunds instantly. Each mailer is designed for 20+ shipping cycles."],
+      ["Business model", "Sellers subscribe per cycle at $0.40 — a sixth of their current cost — and receive branded, tracked mailers plus a 'circular shipping' badge for their storefront. Drop-hub hosts earn $0.05 per accepted return, which turns schools and cafés into a motivated distribution network. Break-even sits at roughly 9,000 active mailers in a metro area."],
+      ["Traction & milestones", "12-week pilot with 3 regional online sellers: 1,240 mailers in circulation, 78% return rate, 2 school drop hubs and 1 café hub live, 4.6/5 shopper satisfaction. Next milestones: 10 sellers and 8 hubs in one city by Q3, then a licensing offer to a regional courier."],
+      ["What the judges said", "\u201CThe most complete plan in the field. Real unit economics, real users, measured return rates — and a cost story that makes sellers want it, not just feel good about it.\u201D"]
+    ],
+    prize: "40 hours of founder mentorship + summer incubator residency"
+  },
+  campuscred: {
+    rank: "2nd place", rankClass: "r2", venture: "CampusCred",
+    team: "Priya Sharma (16) · Northgate High School",
+    blocks: [
+      ["The problem", "Students have no credible way to prove skills beyond grades and test scores, while small local businesses need affordable, flexible help but can't run internships or vet teenage applicants. Both sides keep trying to solve it through word of mouth and fail."],
+      ["The solution", "A two-sided marketplace where local employers post scoped mini-projects — design a seasonal flyer, build a simple booking page, run a two-week social campaign. Completed work is assessed against a published rubric and countersigned by the employer, minting a verified digital badge the student owns and can portfolio anywhere."],
+      ["Business model", "Employers pay a flat $25 posting fee (far below agency or freelance rates); high schools license per-seat dashboards ($3/student/year) to track which credentials their students earn. Students use the core marketplace free — the supply side stays frictionless."],
+      ["Traction & milestones", "Pilot across 2 schools: 9 employers onboarded, 23 projects completed, 63 verified badges issued, and 4 students converted into paid part-time roles. Retention: 78% of employers posted a second project within a month. Next: a district-wide license and a badge-verification API for college application portals."],
+      ["What the judges said", "\u201CThe sharpest two-sided market logic of the year. Priya proved both sides come back — employers re-posting and students stacking badges — which is the whole game in marketplaces.\u201D"]
+    ],
+    prize: "20 hours of one-on-one mentorship + industry mentor matching"
+  },
+  harvestloop: {
+    rank: "3rd place", rankClass: "r3", venture: "Harvest Loop",
+    team: "Mateo Alvarez (17) & Sofia Chen (15) · Riverside Prep",
+    blocks: [
+      ["The problem", "School cafeterias over-produce daily and throw away edible food the same afternoon, while local shelters turn families away hungry. The gap isn't charity — it's logistics: cafeterias have no simple way to log, time and hand off surplus within a food-safe window."],
+      ["The solution", "A lightweight inventory app plus a fixed student-volunteer courier timetable. Cafeteria staff log surplus before the last lunch period; the app matches it to a partner shelter's capacity; a scheduled student courier pair collects and delivers the same day, with a temperature and time log for food safety."],
+      ["Business model", "Service costs are covered by a municipal food-waste reduction grant (already piloted) and a sponsor logo on collection crates and the app. Schools pay nothing; shelters pay nothing; the model scales by adding one coordinator per district. A paid SaaS tier for other institutions (universities, hospitals) funds growth from year two."],
+      ["Traction & milestones", "One-semester pilot across 6 schools: ~1.8 tons of food rescued, 11 shelter partners, zero food-safety incidents, 92% on-time courier rate with a 40-volunteer roster. Signed: 1 municipal grant renewal and 2 new district pilots for next semester."],
+      ["What the judges said", "\u201CThe most compelling social-impact story of the finals — and the only plan that measured its outcome in tons. The logistics discipline behind it is what turned a good cause into a real operation.\u201D"]
+    ],
+    prize: "10 hours of mentorship + community impact grant"
+  }
+};
+
+/* ---------- Helpers ---------- */
+const $ = (s, c) => (c || document).querySelector(s);
+const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/* ---------- Footer year ---------- */
+$("#year").textContent = new Date().getFullYear();
+
+/* ---------- Mobile nav ---------- */
+const menuBtn = $("#menuBtn"), navLinks = $("#navLinks");
+function closeMenu(){ navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); }
+menuBtn.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+$$("#navLinks a").forEach(a => a.addEventListener("click", closeMenu));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+
+/* ---------- Scroll reveal ---------- */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); revealObs.unobserve(en.target); } });
+}, { threshold: .12 });
+$$(".reveal").forEach(el => revealObs.observe(el));
+
+/* ---------- Active nav highlight ---------- */
+const sectionIds = ["how","winners","season2026","faq","signup"];
+const secObs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      $$("#navLinks a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+sectionIds.forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+
+/* ---------- Countdown to 2026 winners announcement ---------- */
+const ANNOUNCE = new Date("2027-01-15T17:00:00Z");
+const cdEls = { d: $("#cd-days"), h: $("#cd-hours"), m: $("#cd-mins"), s: $("#cd-secs") };
+function pad(n){ return String(n).padStart(2,"0"); }
+function tickCountdown(){
+  const diff = ANNOUNCE - Date.now();
+  if (diff <= 0){
+    Object.values(cdEls).forEach(el => el.textContent = "0");
+    return;
+  }
+  cdEls.d.textContent = Math.floor(diff / 864e5);
+  cdEls.h.textContent = pad(Math.floor(diff / 36e5) % 24);
+  cdEls.m.textContent = pad(Math.floor(diff / 6e4) % 60);
+  cdEls.s.textContent = pad(Math.floor(diff / 1e3) % 60);
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+/* ---------- Winner plan modal ---------- */
+const modal = $("#planModal"), modalClose = $("#modalClose");
+let lastFocus = null;
+function openPlan(key){
+  const p = PLANS[key]; if (!p) return;
+  lastFocus = document.activeElement;
+  const rankEl = $("#modalRank");
+  rankEl.textContent = p.rank;
+  rankEl.className = "rank " + p.rankClass;
+  $("#modalTitle").textContent = p.venture;
+  $("#modalTeam").textContent = p.team;
+  $("#modalBody").innerHTML = p.blocks.map(([h, txt]) =>
+    '<div class="plan-block"><h4>' + h + '</h4><p>' + txt + '</p></div>').join("");
+  $("#modalPrize").querySelector("span").textContent = p.prize;
+  modal.hidden = false;
+  requestAnimationFrame(() => modal.classList.add("open"));
+  document.body.style.overflow = "hidden";
+  modalClose.focus();
+}
+function closePlan(){
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+  setTimeout(() => { modal.hidden = true; }, 200);
+  if (lastFocus) lastFocus.focus();
+}
+$$("[data-plan]").forEach(btn => btn.addEventListener("click", () => openPlan(btn.dataset.plan)));
+modalClose.addEventListener("click", closePlan);
+modal.addEventListener("click", e => { if (e.target === modal) closePlan(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closePlan(); });
+
+/* ---------- Notify form (2026 list) ---------- */
+$("#notifyForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const input = $("#notifyEmail"), wrap = input.closest(".field");
+  if (!EMAIL_RE.test(input.value.trim())){ wrap.classList.add("invalid"); input.focus(); return; }
+  wrap.classList.remove("invalid");
+  e.target.innerHTML = '<p style="color:var(--ok);font-weight:600;font-size:.95rem">✓ You\'re on the list — we\'ll email you the moment the 2026 winners are live. <span style="color:var(--ink-3);font-weight:400">(Demo form — stored locally only.)</span></p>';
+});
+
+/* ---------- Signup form (2027) ---------- */
+const signupForm = $("#signupForm");
+function setInvalid(el, bad){ el.closest(".field").classList.toggle("invalid", bad); return bad; }
+signupForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const vals = {
+    name: $("#fName").value.trim(), email: $("#fEmail").value.trim(),
+    grade: $("#fGrade").value, school: $("#fSchool").value.trim(),
+    track: $("#fTrack").value, team: $("#fTeam").value, idea: $("#fIdea").value.trim()
+  };
+  let bad = false;
+  bad = setInvalid($("#fName"), vals.name.length < 2) || bad;
+  bad = setInvalid($("#fEmail"), !EMAIL_RE.test(vals.email)) || bad;
+  bad = setInvalid($("#fGrade"), !vals.grade) || bad;
+  bad = setInvalid($("#fSchool"), vals.school.length < 2) || bad;
+  bad = setInvalid($("#fTrack"), !vals.track) || bad;
+  bad = setInvalid($("#fTeam"), !vals.team) || bad;
+  bad = setInvalid($("#fIdea"), vals.idea.length < 20) || bad;
+  const consent = $("#fConsent").checked;
+  $("#consentErr").style.display = consent ? "none" : "block";
+  if (bad || !consent){
+    const firstBad = $(".field.invalid input, .field.invalid select, .field.invalid textarea");
+    if (firstBad) firstBad.focus();
+    else $("#fConsent").focus();
+    return;
+  }
+  /* Demo storage (replace with a real endpoint — see notes) */
+  try {
+    const list = JSON.parse(localStorage.getItem("vvc2027") || "[]");
+    list.push({ ...vals, consent: true, at: new Date().toISOString() });
+    localStorage.setItem("vvc2027", JSON.stringify(list));
+  } catch(_) {}
+  const first = vals.name.split(" ")[0];
+  $("#successTitle").textContent = "You're on the 2027 roster, " + first + "!";
+  $("#successSummary").innerHTML =
+    '<span><b>Track:</b> ' + vals.track + '</span>' +
+    '<span><b>Team:</b> ' + vals.team + '</span>' +
+    '<span><b>School:</b> ' + vals.school + '</span>' +
+    '<span><b>Confirmation to:</b> ' + vals.email + '</span>';
+  signupForm.style.display = "none";
+  const ok = $("#signupSuccess");
+  ok.style.display = "block";
+  ok.focus();
+});
+$("#signupAgain").addEventListener("click", () => {
+  $("#signupSuccess").style.display = "none";
+  signupForm.reset();
+  signupForm.style.display = "block";
+  $("#fName").focus();
+});
+/* clear error styling while typing */
+$$("#signupForm input, #signupForm select, #signupForm textarea").forEach(el =>
+  el.addEventListener("input", () => el.closest(".field") && el.closest(".field").classList.remove("invalid")));
+$("#fConsent").addEventListener("change", () => { $("#consentErr").style.display = "none"; });
+</script>
+</body>
+</html>
